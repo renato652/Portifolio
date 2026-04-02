@@ -1,0 +1,194 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: rgb(24, 23, 23);
+}
+
+header{
+    display: flex;
+    align-items: center;
+    justify-content:space-around;
+    background: black;
+    position: fixed;
+    height: 60px;
+    width: 100%;
+}
+
+h1 {
+    color: rgb(43, 180, 123);
+}
+
+ul {
+    align-items: center;
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+a {
+    font-size: 20px;
+    text-decoration: none;
+    color:white;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: aqua;
+}
+
+main{
+    margin: 0 200px 0 200px;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    justify-content: space-around;
+}
+
+h2{
+    font-size: 60px;
+    color: rgb(43, 180, 123);
+}
+
+.foto {
+ width: 300px;
+  height: 300px;
+  border-radius: 100%;
+  overflow: hidden;
+  box-shadow: 0 -15px 60px rgba(0, 255, 100, 0.7);
+}
+
+.foto img {
+    border-radius: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* ESSENCIAL 🔥 */
+  border: solid 1px rgb(146, 0, 169);
+}
+
+.logo {
+    align-items: center;
+}
+
+.container{
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+p {
+    color: white ;
+}
+
+button {
+    color: white;
+    font-size: 15px;
+    padding: 10px;
+    width: 200px;
+    background: rgb(21, 87, 60);
+    transition: all 0.5s ease; /* AQUI 🔥 */
+}
+
+button:hover {
+    background: rgb(43, 180, 123);
+    transform: scale(1.05);
+}
+
+.desafio {
+    position: relative;
+    top: 25px;
+    text-align: center;
+    background: rgb(43, 43, 43);
+    width: fit-content;
+    padding: 5px 15px;
+    border-radius: 15px;
+    align-items: center;
+    color: rgb(43, 180, 123);
+    font-weight: 300;
+}
+
+.ttt {
+    background: rgb(82, 81, 81);
+    margin: 0 200 0 200;
+    border: 1px solid rgb(143, 142, 142);
+}
+
+section {
+    width: 100%;
+}
+
+.icone {
+    display: flex;
+    margin-top: -40px;
+}
+
+svg {
+    width: 50px;
+}
+
+.inst {
+    cursor: pointer;
+    width: 40px;
+}
+
+/* ==========================================
+   CONFIGURAÇÕES PARA CELULAR (Telas até 768px)
+   ========================================== */
+@media (max-width: 768px) {
+    
+    header {
+        justify-content: center;
+        flex-direction: column;
+        height: auto;
+        padding: 10px 0;
+    }
+
+    ul {
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    a {
+        font-size: 16px;
+    }
+
+    main {
+        margin: 0 20px; /* Remove o recuo exagerado de 200px */
+        flex-direction: column-reverse; /* Coloca a foto em cima e o texto embaixo */
+        height: auto;
+        padding-top: 120px; /* Espaço para não ficar atrás do header */
+        text-align: center;
+        gap: 40px;
+    }
+
+    .container {
+        align-items: center; /* Centraliza o texto e botões no celular */
+    }
+
+    h2 {
+        font-size: 35px; /* Diminui o título para caber na tela */
+    }
+
+    .desafio {
+        position: static; /* Remove o deslocamento que pode bugar no mobile */
+        margin: 0 auto;
+    }
+
+    .foto {
+        width: 200px; /* Diminui a foto no celular */
+        height: 200px;
+    }
+
+    .icone {
+        margin-top: 10px; /* Ajusta o espaço dos ícones no mobile */
+        justify-content: center;
+    }
+
+    p br {
+        display: none; /* Remove as quebras de linha manuais do HTML no celular */
+    }
+}
