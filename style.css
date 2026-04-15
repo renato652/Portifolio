@@ -4,22 +4,79 @@
     box-sizing: border-box;
 }
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@700;800&display=swap');
+
+h2 { font-family: 'Poppins', sans-serif; font-weight: 800; }
+p, a, button { font-family: 'Inter', sans-serif; }
+
 body{
     background: rgb(24, 23, 23);
 }
 
-header{
+.centro {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    height: 130px;
+    position: fixed;
+    z-index: 2;
+}
+
+.controle {
     display: flex;
     align-items: center;
-    justify-content:space-around;
-    background: black;
+}
+
+header{
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content:space-between;
+    padding: 0 60px;
+    background-color: rgb(37, 36, 36);
+    border-radius: 9999px;
     position: fixed;
     height: 60px;
-    width: 100%;
+    width: 70%;
+    z-index: 1;
 }
 
 h1 {
     color: rgb(43, 180, 123);
+}
+
+#checkbox-menu {
+    display: none;
+}
+
+.menu-linha{
+    width: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.menu-linha span {
+    width: 100%;
+    height: 4px;
+    background: white;
+    border-radius: 30px;
+    transition: 0.25s ease-in-out;
+}
+
+#checkbox-menu:checked + .menu-linha span:nth-child(1){
+    transform: translateY(8px) rotate(45deg);
+    background: red;
+}
+
+#checkbox-menu:checked + .menu-linha span:nth-child(2){
+    opacity: 0;
+    background: red;
+}
+
+#checkbox-menu:checked + .menu-linha span:nth-child(3){
+    transform: translateY(-8px) rotate(-45deg);
+    background: red;
 }
 
 ul {
@@ -33,6 +90,7 @@ a {
     font-size: 20px;
     text-decoration: none;
     color:white;
+    transition: ease 0.5s;
 }
 
 a:hover {
@@ -45,7 +103,6 @@ main{
     height: 100vh;
     display: flex;
     align-items: center;
-    justify-content: center;
     justify-content: space-around;
 }
 
@@ -70,10 +127,6 @@ h2{
   border: solid 1px rgb(146, 0, 169);
 }
 
-.logo {
-    align-items: center;
-}
-
 .container{
     display: flex;
     flex-direction: column;
@@ -86,6 +139,7 @@ p {
 
 button {
     color: white;
+    border: none;
     font-size: 15px;
     padding: 10px;
     width: 200px;
@@ -95,6 +149,7 @@ button {
 
 button:hover {
     background: rgb(43, 180, 123);
+    border-radius: 10px;
     transform: scale(1.05);
 }
 
@@ -113,12 +168,14 @@ button:hover {
 
 .ttt {
     background: rgb(82, 81, 81);
-    margin: 0 200 0 200;
+    margin: 0 200px 0 200px;
     border: 1px solid rgb(143, 142, 142);
 }
 
-section {
+.centrocard {
     width: 100%;
+    justify-content: center;
+    display: flex;
 }
 
 .icone {
@@ -141,10 +198,14 @@ svg {
 @media (max-width: 768px) {
     
     header {
-        justify-content: center;
-        flex-direction: column;
+        justify-content: space-between;
         height: auto;
+        width: 100%;
         padding: 10px 0;
+        top: -0;
+        margin-top: 0;
+        border-radius: 0;
+        padding: 20px 40px;
     }
 
     ul {
@@ -191,4 +252,135 @@ svg {
     p br {
         display: none; /* Remove as quebras de linha manuais do HTML no celular */
     }
+
+}
+
+.linha {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+hr {
+     border: none;
+  height: 2px;
+  background-color: rgb(45, 46, 46);
+  width: 50%;
+}
+
+section {
+    justify-content: center;
+    display: flex;
+    width: 79%;
+    max-width: 942px;
+}
+
+.card {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.card1 {
+    flex-shrink: 0;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    border-radius: 14px;
+    min-width: 300px;
+    height: 370px;
+    background-color: rgb(138, 141, 141);
+    gap: 30px;
+}
+
+.card1 img {
+    width: 100px;
+    border-radius: 50%;
+}
+
+.curso {
+    font-size: 30px;
+}
+
+.menu-linha {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    nav {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 250px;
+        height: 100vh;
+        background: rgb(57, 57, 57);
+        
+        transform: translateX(100%);
+        transition: 0.3s ease;
+        
+        display: flex;
+        justify-content: center;
+        padding-top: 100px;
+    }
+
+    ul {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 95%;
+    }
+
+    li {
+        width: 100%;
+    }
+
+    nav ul li a {
+        display: inline-block;
+        padding: 10px;
+        width: 100%;
+        background-color: rgb(22, 22, 22);
+        border-radius: 10px;
+    }
+
+     .menu-linha {
+        display: flex;
+        z-index: 9999;
+        
+    }
+
+     .insta {
+        display: none !important;
+    }
+
+    .instagram {
+        display: block !important;
+        width: 100%;
+    }
+
+
+}
+
+.instagram {
+    display: none;
+}
+
+
+#checkbox-menu:checked ~ nav {
+    transform: translateX(0);
+}
+
+
+
+nav {
+    z-index: 999;
+}
+
+.foto {
+    position: relative;
+    z-index: 1;
 }
